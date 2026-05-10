@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyglot | Premium Language Translator</title>
+    <meta name="description" content="A beautiful and dynamic language translator tool to break language barriers.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="translator-container">
+        <header>
+            <div class="logo">
+                <ion-icon name="language-outline"></ion-icon>
+                <h1>Polyglot</h1>
+            </div>
+            <p>Seamlessly translate text across the globe</p>
+        </header>
+
+        <div class="controls">
+            <div class="select-wrapper">
+                <select id="source-lang"></select>
+                <ion-icon name="chevron-down-outline" class="dropdown-icon"></ion-icon>
+            </div>
+            
+            <button id="swap-btn" class="icon-btn" aria-label="Swap languages">
+                <ion-icon name="swap-horizontal-outline"></ion-icon>
+            </button>
+            
+            <div class="select-wrapper">
+                <select id="target-lang"></select>
+                <ion-icon name="chevron-down-outline" class="dropdown-icon"></ion-icon>
+            </div>
+        </div>
+
+        <div class="translation-area">
+            <div class="input-group">
+                <div class="textarea-header">
+                    <span class="label">Source Text</span>
+                    <button id="clear-btn" class="text-btn">Clear</button>
+                </div>
+                <textarea id="source-text" placeholder="Type or paste text here..." spellcheck="false"></textarea>
+                <div class="textarea-footer">
+                    <span id="char-count">0 / 5000</span>
+                    <button class="icon-btn sm" id="copy-source" aria-label="Copy source text">
+                        <ion-icon name="copy-outline"></ion-icon>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="textarea-header">
+                    <span class="label">Translation</span>
+                </div>
+                <textarea id="target-text" placeholder="Translation will appear here..." readonly></textarea>
+                <div class="textarea-footer right">
+                    <button class="icon-btn sm" id="copy-target" aria-label="Copy translated text">
+                        <ion-icon name="copy-outline"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <button id="translate-btn" class="primary-btn">
+                <span>Translate Now</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

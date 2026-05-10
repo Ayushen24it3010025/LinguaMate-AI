@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaMate AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <h1>LinguaMate AI</h1>
+      </div>
+      <div class="settings-btn" id="settingsBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </div>
+    </header>
+
+    <div class="settings-panel hidden" id="settingsPanel">
+      <div class="form-group">
+        <label>API Key (OpenAI / Groq)</label>
+        <input type="password" id="apiKey" placeholder="sk-...">
+        <button class="secondary-btn" id="saveKeyBtn">Save Key</button>
+      </div>
+    </div>
+
+    <main>
+      <div class="card main-actions">
+        <h3>Page Translation</h3>
+        <p class="subtitle">Translate the entire webpage instantly.</p>
+        
+        <div class="language-selector">
+          <select id="targetLang">
+            <option value="hindi">Hindi</option>
+            <option value="hinglish">Hinglish</option>
+            <option value="english">English (Professional)</option>
+            <option value="marathi">Marathi</option>
+            <option value="tamil">Tamil</option>
+            <option value="telugu">Telugu</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" id="translatePageBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" class="icon"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          Translate This Page
+        </button>
+      </div>
+
+      <div class="card modes-card">
+        <h3>Communication Modes</h3>
+        <p class="subtitle">Select a mode for text selection features.</p>
+        
+        <div class="modes-grid">
+          <div class="mode-item active" data-mode="TRANSLATE">
+            <div class="mode-icon">🌍</div>
+            <span>Translate</span>
+          </div>
+          <div class="mode-item" data-mode="PROFESSIONAL">
+            <div class="mode-icon">💼</div>
+            <span>Professional</span>
+          </div>
+          <div class="mode-item" data-mode="HINGLISH">
+            <div class="mode-icon">🇮🇳</div>
+            <span>Hinglish</span>
+          </div>
+          <div class="mode-item" data-mode="SIMPLIFY">
+            <div class="mode-icon">📚</div>
+            <span>Simplify</span>
+          </div>
+          <div class="mode-item" data-mode="GRAMMAR_FIX">
+            <div class="mode-icon">✨</div>
+            <span>Fix Grammar</span>
+          </div>
+          <div class="mode-item" data-mode="WHATSAPP">
+            <div class="mode-icon">💬</div>
+            <span>Casual</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="status-box hidden" id="statusBox">
+        <div class="loader"></div>
+        <span id="statusText">Translating...</span>
+      </div>
+    </main>
+
+    <footer>
+      <p>Optimized for Indian Context 🇮🇳</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
